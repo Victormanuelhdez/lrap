@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Prepárate para LRBA: temario, tarjetas y simulador de 58 preguntas. Aprobación del 80%, mínimo 47 aciertos." name="description"/>
+<title>LRBA · Study Lab</title>
+<link href="css/styles.css?v=lrba-1" rel="stylesheet"/>
+</head>
+<body>
+<div class="noise"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+<div class="bg-orb orb-c"></div>
+<header class="site-header">
+<button aria-label="Ir al inicio" class="brand" data-route="home" type="button">
+<span class="brand-mark">L</span>
+<span class="brand-copy">
+<strong>LRBA · Spark</strong>
+<small>Study Lab</small>
+</span>
+</button>
+<nav class="site-nav">
+<button class="nav-link is-active" data-route="home">Inicio</button>
+<button class="nav-link" data-route="study">Estudio</button>
+<button class="nav-link" data-route="materials">Guía rápida</button>
+<button class="nav-link" data-route="flashcards">Tarjetas</button>
+<button class="nav-link" data-route="configure">Exámenes</button>
+<button class="nav-link" data-route="mistakes">Errores</button>
+<button class="nav-link" data-route="progress">Progreso</button>
+</nav>
+<div class="header-tools">
+<button class="ghost-btn small-btn" id="themeToggle" type="button">Tema</button>
+<button class="ghost-btn mobile-menu" id="menuToggle" type="button">Menú</button>
+</div>
+</header>
+<aside class="mobile-panel" id="mobilePanel">
+<button data-route="home">Inicio</button>
+<button data-route="study">Estudio</button>
+<button data-route="materials">Guía rápida</button>
+<button data-route="flashcards">Tarjetas</button>
+<button data-route="configure">Exámenes</button>
+<button data-route="mistakes">Errores</button>
+<button data-route="progress">Progreso</button>
+</aside>
+<main class="main-shell">
+<section id="pendingExam" class="pending-exam" hidden aria-label="Examen pendiente">
+<div><strong>Hay un examen pendiente</strong><p id="pendingExamSummary"></p><small>Se guarda en este navegador. Si activaste el reloj, el tiempo sigue corriendo al cerrar la pestaña.</small></div>
+<div class="pending-exam-actions"><button class="primary-btn" id="resumeExam" type="button">Continuar examen</button><button class="ghost-btn" id="discardPendingExam" type="button">Descartar</button></div>
+</section>
+<section class="screen is-visible" id="screen-home">
+<section class="home-hero">
+<div class="home-copy">
+<span class="home-badge">LRBA · APACHE SPARK · JAVA</span>
+<div class="headline-wrap">
+<svg aria-hidden="true" class="color-ribbon" preserveaspectratio="none" viewbox="0 0 920 360">
+<defs>
+<lineargradient id="asoRibbon" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ff2d55"></stop>
+<stop offset="18%" stop-color="#ff8a00"></stop>
+<stop offset="36%" stop-color="#ffd600"></stop>
+<stop offset="54%" stop-color="#33d17a"></stop>
+<stop offset="72%" stop-color="#3478f6"></stop>
+<stop offset="100%" stop-color="#8e44ff"></stop>
+</lineargradient>
+</defs>
+<path d="M8 244 C 92 137, 154 311, 238 186 S 381 274 478 139 S 631 258 732 126 S 846 188 912 56" fill="none" stroke="url(#asoRibbon)" stroke-linecap="round" stroke-linejoin="round" stroke-width="64"></path>
+<path d="M8 244 C 92 137, 154 311, 238 186 S 381 274 478 139 S 631 258 732 126 S 846 188 912 56" fill="none" stroke="rgba(255,255,255,.38)" stroke-linecap="round" stroke-width="9"></path>
+</svg>
+<h1><span>Estudia LRBA.</span><span>Practica con</span><span class="accent-word">confianza.</span></h1>
+</div>
+<p class="home-intro">Practica arquitectura LRBA, operaciones de Spark en Java, conectores, pruebas y ciclo del job. Revisa tus errores y genera un repaso según tu historial.</p>
+<div class="home-actions">
+<button class="home-btn home-btn-primary" data-route="study">Explorar temario</button>
+<button class="home-btn home-btn-secondary" data-route="configure">Iniciar quiz</button>
+</div>
+<div aria-label="Temas disponibles" class="home-topic-row"><button data-topic-shortcut="online">ONLINE</button><button data-topic-shortcut="batch">BATCH</button><button data-topic-shortcut="java">JAVA</button><button data-topic-shortcut="cli">MAVEN</button><button data-topic-shortcut="patrones">PATRONES</button><button data-topic-shortcut="pruebas">PRUEBAS</button></div>
+</div>
+<aside aria-label="58 preguntas, 80% mínimo, 47 aciertos para aprobar" class="hero-type-art">
+<span class="type-score">58</span>
+<span class="type-aso">LRBA</span>
+<span class="type-percent">80%</span>
+<span class="type-equivalent">≥</span>
+<span class="type-rest">47</span>
+<span class="type-java">SPARK</span>
+<span class="type-formula">47 aciertos · hasta 11 errores</span>
+</aside>
+</section>
+<section aria-label="Resumen de progreso" class="home-metrics">
+<article><small>Intentos</small><strong id="statAttempts">0</strong></article>
+<article><small>Promedio</small><strong id="statAverage">0%</strong></article>
+<article><small>Mejor resultado</small><strong id="statBest">0%</strong></article>
+<article><small>Errores por reforzar</small><strong id="statMistakes">0</strong></article>
+<article class="metric-message"><small>Formato de práctica</small><strong>58 preguntas</strong><span>mínimo 47 aciertos · 80%</span></article>
+</section>
+<section class="home-path">
+<div class="path-intro">
+<span class="home-badge">RUTA DE ESTUDIO</span>
+<h2>Estudiar menos tiempo, pero con mejor orden.</h2>
+<p>La página te lleva de comprensión a simulación. Cada bloque abre directamente la herramienta correspondiente.</p>
+</div>
+<div class="path-list">
+<button class="path-item" data-route="study">
+<span class="path-number">01</span>
+<span class="path-copy"><strong>Comprender</strong><small>Temario visual, reglas mentales y trampas frecuentes.</small></span>
+<span class="path-arrow">↗</span>
+</button>
+<button class="path-item" data-route="flashcards">
+<span class="path-number">02</span>
+<span class="path-copy"><strong>Recordar</strong><small>Tarjetas amplias con respuesta, regla mental y seguimiento.</small></span>
+<span class="path-arrow">↗</span>
+</button>
+<button class="path-item" data-quick="10">
+<span class="path-number">03</span>
+<span class="path-copy"><strong>Detectar huecos</strong><small>Reto rápido de 10 preguntas con explicación inmediata.</small></span>
+<span class="path-arrow">↗</span>
+</button>
+<button class="path-item" data-quick="58">
+<span class="path-number">04</span>
+<span class="path-copy"><strong>Simular</strong><small>Simulacro de 58 preguntas; respuestas y aprobación al finalizar.</small></span>
+<span class="path-arrow">↗</span>
+</button>
+</div>
+</section>
+<section class="home-countdown">
+<div>
+<span class="home-badge">FECHA DEL EXAMEN</span>
+<h2>Define tu fecha y mide cuánto tiempo te queda para repasar.</h2>
+</div>
+<div class="countdown-box" id="countdownBox"></div>
+<label class="date-field">
+<span>Cambiar fecha</span>
+<input id="examDateInput" type="date"/>
+</label>
+</section>
+</section>
+<section class="screen" id="screen-study">
+<section class="inner-hero inner-hero-study">
+<div class="inner-hero-copy">
+<span class="home-badge">ESTUDIO · 7 BLOQUES · 30 CONCEPTOS</span>
+<div class="inner-title-wrap">
+<span aria-hidden="true" class="inner-ribbon"></span>
+<h1>Entiende primero.<br/><strong>Memoriza después.</strong></h1>
+</div>
+<p>Cambia de bloque desde la columna izquierda. Cada concepto incluye explicación, regla mental, trampa típica y datos rápidos para repasar sin leer los PDFs de principio a fin.</p>
+<label class="editorial-control">
+<span>Buscar concepto</span>
+<input id="studySearch" placeholder="Ej. DTO, setSeverity, OSGi, chunk, Mockito…" type="search"/>
+</label>
+</div>
+<div aria-hidden="true" class="inner-type-art">
+<span class="inner-ghost-main">TEMARIO</span>
+<span class="inner-ghost-number">07</span>
+<span class="inner-ghost-side">CONCEPTOS</span>
+<span class="inner-ghost-small">ONLINE · BATCH · JAVA</span>
+</div>
+</section>
+<div class="study-layout editorial-study">
+<aside class="study-sidebar reveal" id="topicSidebar"></aside>
+<div class="study-stage reveal" id="studyStage"></div>
+</div>
+</section>
+<section class="screen" id="screen-materials"><section class="inner-hero"><div class="inner-hero-copy"><h1>Guía rápida de LRBA</h1></div></section><div class="materials-layout materials-layout-html"><aside class="materials-index"><button class="material-item is-active" data-material-target="material-0" type="button">Spark</button><button class="material-item" data-material-target="material-1" type="button">Datasets</button><button class="material-item" data-material-target="material-2" type="button">Operación</button><button class="material-item" data-material-target="material-3" type="button">Sonar</button><button class="material-item" data-material-target="material-4" type="button">Fuentes</button></aside><section class="material-html-stage"><article class="material-panel is-active" data-material-panel id="material-0"><h2>Plan, acciones y rendimiento</h2><section class="material-block"><p>Filtrar filas y proyectar columnas antes de un cruce puede reducir el volumen, cuando se conserva la lógica. <code>repartition()</code> genera shuffle. Evalúa el plan físico y la distribución de claves antes de usarlo.</p><p>Para joins, revisa estrategia y estadísticas. Cambiar el orden escrito no garantiza un mejor plan.</p></section></article><article class="material-panel" data-material-panel id="material-1" hidden><h2>Código Java</h2><section class="material-block"><p><code>Dataset&lt;Row&gt;</code> representa un DataFrame. <code>as(Encoders.bean(...))</code> crea una vista tipada. <code>select</code> proyecta columnas, <code>filter</code> conserva filas y <code>na().drop()</code> descarta filas según valores faltantes.</p></section></article><article class="material-panel" data-material-panel id="material-2" hidden><h2>Consolas y planificación</h2><section class="material-block"><p>Ether gestiona el recurso. La Consola LRBA consulta ejecuciones y Atenea muestra logs y trazas. La documentación compartida sitúa Cronos en Work y Control-M en Work y Live.</p><p>La Guía LRBA muestra GitHub Actions. Los documentos complementarios también describen Bitbucket y Jenkins en sus respectivos flujos.</p></section></article><article class="material-panel" data-material-panel id="material-3" hidden><h2>Advertencias y prohibiciones</h2><section class="material-block"><p>Según el documento Reglas Sonar, <code>first()</code>, <code>count()</code> e <code>isEmpty()</code> generan advertencia. <code>show()</code>, <code>collect()</code> y <code>write()</code> están prohibidos en el código del job al que aplican esas reglas.</p></section></article><article class="material-panel" data-material-panel id="material-4" hidden><h2>Revisión y trazabilidad</h2><section class="material-block"><p>Consulta <a href="REVISION_BANCO.md">REVISION_BANCO.md</a> y <a href="CORRESPONDENCIAS.csv">CORRESPONDENCIAS.csv</a> para revisar las claves, cambios y fuentes. Los reactivos marcados Por validar están disponibles desde Exámenes.</p></section></article></section></div></section>
+<section class="screen" id="screen-flashcards">
+<section class="inner-hero inner-hero-cards">
+<div class="inner-hero-copy">
+<span class="home-badge">RECUERDO ACTIVO · FLIP CARDS</span>
+<div class="inner-title-wrap">
+<span aria-hidden="true" class="inner-ribbon"></span>
+<h1>No leas dos veces.<br/><strong>Intenta recordarlo.</strong></h1>
+</div>
+<p>Haz clic para voltear la tarjeta. Después marca si la dominaste o si debe volver a tu lista de repaso.</p>
+<label class="editorial-control compact-control">
+<span>Filtrar por tema</span>
+<select id="flashTopicSelect"></select>
+</label>
+</div>
+<div aria-hidden="true" class="inner-type-art">
+<span class="inner-ghost-main">CARDS</span>
+<span class="inner-ghost-number">01/88</span>
+<span class="inner-ghost-side">MEMORIA</span>
+<span class="inner-ghost-small">CONCEPTO · REGLA · TRAMPA</span>
+</div>
+</section>
+<div class="flash-stage reveal editorial-flash">
+<div class="flash-card-shell" id="flashCard">
+<div class="flash-card-inner">
+<article class="flash-face front-face">
+<span class="flash-badge" id="flashTopicLabel"></span>
+<h2 id="flashQuestion"></h2>
+<p class="flash-hint">Haz clic para ver la respuesta</p>
+</article>
+<article class="flash-face back-face">
+<span class="flash-badge alt">Respuesta</span>
+<p id="flashAnswer"></p>
+<small id="flashMemory"></small>
+</article>
+</div>
+</div>
+<div class="flash-toolbar">
+<button class="ghost-btn" id="flashPrev">Anterior</button>
+<div class="flash-meta">
+<strong id="flashCounter">1 / 1</strong>
+<small id="flashStatus">Estado: sin evaluar</small>
+</div>
+<button class="ghost-btn" id="flashNext">Siguiente</button>
+</div>
+<div class="flash-actions">
+<button class="secondary-btn danger-soft" id="flashReview">Necesito repaso</button>
+<button class="primary-btn success-soft" id="flashKnown">La recordé</button>
+</div>
+</div>
+</section>
+<section class="screen" id="screen-configure">
+<section class="inner-hero inner-hero-quiz">
+<div class="inner-hero-copy">
+<span class="home-badge">QUIZ · 5 / 10 / 20 / 40 / 58 PREGUNTAS</span>
+<div class="inner-title-wrap">
+<span aria-hidden="true" class="inner-ribbon"></span>
+<h1>Configura el reto.<br/><strong>Mide lo que sabes.</strong></h1>
+</div>
+<p>Practica con explicación inmediata o elige Simulacro completo: 58 preguntas de todos los temas, 80% de aprobación y respuestas ocultas hasta terminar. El tiempo es configurable. La cantidad y el umbral se heredaron del simulador APX como formato de práctica.</p>
+</div>
+<div aria-hidden="true" class="inner-type-art">
+<span class="inner-ghost-main">QUIZ</span>
+<span class="inner-ghost-number">58Q</span>
+<span class="inner-ghost-side">SIMULADOR</span>
+<span class="inner-ghost-small">PRÁCTICA · EXAMEN · REPASO</span>
+</div>
+</section>
+<form class="config-layout reveal editorial-config" id="quizConfig">
+<article class="config-card" data-step="01">
+<h3>Modalidad</h3>
+<label class="choice-block">
+<input checked="" name="mode" type="radio" value="practice"/>
+<span><strong>Práctica</strong><small>Retroalimentación inmediata después de cada pregunta.</small></span>
+</label>
+<label class="choice-block">
+<input name="mode" type="radio" value="simulation"/>
+<span><strong>Simulación</strong><small>Resultados y explicaciones hasta el final.</small></span>
+</label>
+<label class="choice-block"><input name="mode" type="radio" value="real"/><span><strong>Simulacro completo · 58 preguntas</strong><small>Todos los temas · 47 aciertos para aprobar · sin pistas hasta finalizar.</small></span></label></article>
+<article class="config-card" data-step="02">
+<h3>Número de preguntas</h3>
+<div class="chip-row"><label class="pill-choice"><input name="count" type="radio" value="5"/><span>5</span></label><label class="pill-choice"><input checked="" name="count" type="radio" value="10"/><span>10</span></label><label class="pill-choice"><input name="count" type="radio" value="20"/><span>20</span></label><label class="pill-choice"><input name="count" type="radio" value="40"/><span>40</span></label><label class="pill-choice"><input name="count" type="radio" value="58"/><span>58</span></label></div>
+<p class="muted">Formato de práctica: 58 preguntas, 80% mínimo (47 aciertos). Cada reactivo vale un punto; en multirrespuesta debes marcar todas las correctas y ninguna incorrecta.</p>
+</article>
+<article class="config-card" data-step="03">
+<h3>Enfoque</h3>
+<label class="input-stack">
+<span>Filtro de preguntas</span>
+<select id="quizTopic" name="topic">
+<option value="all">Todos los temas</option>
+<option value="code-general">Solo código de todo el banco</option><option value="code-guide">Solo código de la guía</option>
+<option value="word">Solo formularios</option>
+<option value="code-word">Solo código de formularios</option>
+<option value="guia2">Solo Guía LRBA</option><option value="topic:lrba">Fundamentos y flujo</option><option value="topic:spark">Ejecución y rendimiento</option><option value="topic:dataset">Transformaciones y código</option><option value="topic:data">Persistencia e integraciones</option><option value="topic:ops">Desarrollo y operación</option><option value="topic:test">Pruebas y Sonar</option><option value="topic:java">Java y patrones</option>
+<option value="adaptive">Mi repaso personalizado</option>
+<option value="weak">Mis temas más débiles</option>
+<option value="mistakes">Solo errores guardados</option>
+</select>
+</label>
+<label class="switch-row">
+<input id="timerCheck" type="checkbox"/>
+<span><strong>Activar temporizador</strong><small>Práctica: 75 segundos por pregunta. Simulación: reloj global configurable; no es una duración oficial.</small></span>
+</label>
+<label class="input-stack"><span>Minutos de simulación (opcional)</span><input id="examMinutes" max="300" min="1" type="number" value="90"/><small>90 es un valor de práctica editable. Activa el reloj si quieres usarlo.</small></label></article>
+<aside class="config-summary-box">
+<span class="section-kicker">Resumen</span>
+<h2 id="configTitle">Práctica de 10 preguntas</h2>
+<p id="configText">Todos los temas · explicación inmediata</p>
+<div class="goal-pill" id="configGoal">Práctica corta: 10 preguntas</div>
+<button class="primary-btn wide" type="submit">Comenzar</button>
+</aside>
+</form>
+<section class="exact-quiz-section work-bank"><div class="work-bank-heading"><h2>Practicar por fuente o con código</h2></div><div class="work-source-grid"><article class="work-source-card"><div class="work-card-content"><h3>Banco de formularios</h3><label class="work-count"><span>Cantidad</span><select id="workCount-all"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option><option value="20">20 preguntas</option><option value="35">Todas · 35 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-work-set="all" data-work-mode="practice" type="button">Practicar</button><button class="ghost-btn" data-work-set="all" data-work-mode="simulation" type="button">Simular</button></div></article><article class="work-source-card"><div class="work-card-content"><h3>Solo código · Formularios</h3><label class="work-count"><span>Cantidad</span><select id="workCount-code"><option value="4">Todas · 4 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-work-set="code" data-work-mode="practice" type="button">Practicar</button><button class="ghost-btn" data-work-set="code" data-work-mode="simulation" type="button">Simular</button></div></article><article class="work-source-card"><div class="work-card-content"><h3>Preguntas examen LRBA · PDF y DOCX</h3><label class="work-count"><span>Cantidad</span><select id="workCount-notas"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option><option value="20">20 preguntas</option><option value="26">Todas · 26 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-work-set="notas" data-work-mode="practice" type="button">Practicar</button><button class="ghost-btn" data-work-set="notas" data-work-mode="simulation" type="button">Simular</button></div></article><article class="work-source-card"><div class="work-card-content"><h3>Guía LRBA</h3><label class="work-count"><span>Cantidad</span><select id="guideQuestionCount"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option><option value="20">20 preguntas</option><option value="40">40 preguntas</option><option value="58">58 preguntas</option><option value="66">Todas · 66 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-guide-quiz="practice" type="button">Practicar</button><button class="ghost-btn" data-guide-quiz="simulation" type="button">Simular</button></div></article><article class="work-source-card"><div class="work-card-content"><h3>Solo código · Guía LRBA</h3><label class="work-count"><span>Cantidad</span><select id="guideCodeCount"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option><option value="20">20 preguntas</option><option value="39">Todas · 39 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-code-source="guide" data-code-mode="practice" type="button">Practicar</button><button class="ghost-btn" data-code-source="guide" data-code-mode="simulation" type="button">Simular</button></div></article><article class="work-source-card"><div class="work-card-content"><h3>Solo código · Banco general</h3><label class="work-count"><span>Cantidad</span><select id="generalCodeCount"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option><option value="20">20 preguntas</option><option value="40">40 preguntas</option><option value="51">Todas · 51 preguntas</option></select></label></div><div class="work-actions"><button class="home-btn home-btn-primary" data-code-source="general" data-code-mode="practice" type="button">Practicar</button><button class="ghost-btn" data-code-source="general" data-code-mode="simulation" type="button">Simular</button></div></article></div></section><section class="exact-quiz-section"><div class="exact-quiz-heading"><h2>Simulacros fijos</h2><p>Dos series de 58 preguntas para repetir y comparar intentos.</p></div><div class="exact-quiz-grid"><article class="exact-quiz-card"><h3>Simulacro LRBA A</h3><button class="home-btn home-btn-primary" data-exact-quiz="simulacro-general-a" type="button">Iniciar</button></article><article class="exact-quiz-card"><h3>Simulacro LRBA B</h3><button class="home-btn home-btn-primary" data-exact-quiz="simulacro-general-b" type="button">Iniciar</button></article></div></section><section class="exact-quiz-section work-bank"><h2>Por validar · 16</h2><p>Reactivos en consulta, excluidos de la calificación.</p><div class="work-review-list"><details><summary>¿Para qué se utiliza la clase DatasetUtils en los tests unitarios del Transformer?</summary><ul><li>A. Para realizar la conexión física a la base de datos de pruebas.</li><li>B. Permite crear un DataFrame a partir de un esquema y mocks de los campos creados a partir de clases Row</li><li>C. Para medir la cobertura de código de las clases auxiliares.</li></ul><p class="muted">El cuestionario atribuye la preparación a DatasetUtils. La guía §4.5 muestra LRBASparkTest y targetDataToDataset para construir la entrada del test. La Sesión 3 lista utilidades, pero no fija la clase ni la firma exacta de todas las versiones. <small>LRBA-PV08</small></p></details><details><summary>¿Es posible registrar más de un paso de transformación en el método registerTransform()?</summary><ul><li>A. Sí, se pueden registrar hasta tres.</li><li>B. No, únicamente se puede registrar un solo paso de transformación</li></ul><p class="muted">El ejemplo registra una configuración de transformación. Esa firma admite lógica encadenada o varias sentencias SQL y no sustenta el límite universal planteado. <small>LRBA-PV12</small></p></details><details><summary>¿Qué método de autenticación se utiliza para la conexión con bases de datos DB2?</summary><ul><li>A. OAuth</li><li>B. mTLS (Mutual TLS)</li><li>C. Usuario y contraseña simple</li></ul><p class="muted">La opción mTLS de la Sesión 2 se refiere al conector HTTP. Falta corroborar el mecanismo de DB2 por entorno y versión. <small>LRBA-PV20</small></p></details><details><summary>¿Qué operación realiza el conector de Elasticsearch en LRBA?</summary><ul><li>A. Únicamente lectura.</li><li>B. Lectura, truncar, insertar, actualizar y borrar</li><li>C. Solo inserción masiva.</li></ul><p class="muted">La guía §2.3.2 menciona Basic, Truncate y Upsert, entre otras operaciones, mientras la Sesión 2 enumera Basic, Upsert y Delete. Falta una matriz por versión que respalde la lista exacta del reactivo. <small>LRBA-PV22</small></p></details><details><summary>¿Cuál es el estado de ejecución que indica que un Job terminó correctamente?</summary><ul><li>A. Success</li><li>B. Finished</li><li>C. Done</li></ul><p class="muted">Falta una definición verificable de la etiqueta exacta de éxito para la versión de consola usada. <small>LRBA-PV28</small></p></details><details><summary>¿Qué se debe hacer si un archivo depositado por DataX en el BTS queda con visibilidad privada y otra UUAA lo necesita?</summary><ul><li>A. Pedir permisos al administrador de S3.</li><li>B. Crear un Job LRBA que lea y sobreescriba el archivo con visibilidad GROUP_SHARED</li><li>C. Renombrar el archivo manualmente.</li></ul><p class="muted">El permiso para compartir un archivo de DataX depende del origen, la UUAA y las reglas del objeto. No se verifica que sobrescribir con GROUP_SHARED sea el procedimiento general. <small>LRBA-PV32</small></p></details><details><summary>¿Qué recursos de hardware requiere cada Pod (Driver/Executor) para funcionar?</summary><ul><li>A. Solo CPU.</li><li>B. Solo Memoria RAM.</li><li>C. CPU, Memoria y Disco</li></ul><p class="muted">La memoria, CPU y disco descritos como recursos operativos no confirman qué requests son obligatorios en todos los pods y versiones. <small>LRBA-PV35</small></p></details><details><summary>¿Cuál es el propósito de realizar un &quot;Vertical Reduce&quot; en un dataset?</summary><ul><li>A. Seleccionar solo las columnas necesarias.</li><li>B. Filtrar solo las filas necesarias al inicio del proceso</li><li>C. Reducir el tamaño de las celdas en la base de datos.</li></ul><p class="muted">La clave afirma que Vertical Reduce filtra filas. El término por sí solo es ambiguo. Se evalúan por separado proyección y filtrado. <small>LRBA-PV37</small></p></details><details><summary>¿Cuál es el primer paso para aprovisionar una nueva UUAA para uso de LRBA?</summary><ul><li>A. Crear una malla en Control-M.</li><li>B. Levantar un ticket Jira para solicitud de aprovisionamiento</li><li>C. Subir el código a Bitbucket.</li></ul><p class="muted">El cuestionario menciona Jira como primer paso y ¿Qué es LRBA? documenta activación y ticket de aprovisionamiento en Helix. Falta confirmar el procedimiento local vigente. <small>LRBA-PV38</small></p></details><details><summary>¿Qué herramienta se utiliza para la creación de la UUAA y carga de usuarios en México?</summary><ul><li>A. Consola Ether</li><li>B. Jira Service Desk.</li><li>C. Remedy.</li></ul><p class="muted">La consola Ether permite gestionar recursos. Falta confirmar que sea el portal vigente para alta y carga de usuarios de una UUAA en México. <small>LRBA-PV39</small></p></details><details><summary>Para el alta de un usuario DB2 en arquitectura LRBA local, ¿qué documento es indispensable solicitar?</summary><ul><li>A. Un ticket de soporte de Atenea.</li><li>B. Carta responsiva con la Oficina de Perfilado</li><li>C. El manual de instalación de LRBA CLI.</li></ul><p class="muted">Falta corroborar el requisito exacto de la carta responsiva para el alta de DB2 en el flujo local aplicable. <small>LRBA-PV40</small></p></details><details><summary>¿Qué herramienta permite realizar la planificación de jobs específicamente para la geografía de México?</summary><ul><li>A. Cronos y Control-M</li><li>B. Jenkins.</li><li>C. SonarQube.</li></ul><p class="muted">El material aclara el alcance por entorno de Cronos y Control-M. La redacción geográfica amplia no fija el entorno. <small>LRBA-PV41</small></p></details><details><summary>¿Cuál es el orden correcto para realizar un Join eficiente entre un dataset grande y uno pequeño?</summary><ul><li>A. smallDataset.join(bigDataset)</li><li>B. bigDataset.join(smallDataset)</li><li>C. El orden no afecta el rendimiento en Spark.</li></ul><p class="muted">Cambiar de lado un dataset no garantiza un join eficiente. El tipo de join, estadísticas, AQE y plan físico determinan la estrategia. <small>LRBA-PV44</small></p></details><details><summary>Según las buenas prácticas, ¿se deben reutilizar jobs para diferentes casos de uso?</summary><ul><li>A. Sí, para ahorrar recursos de infraestructura.</li><li>B. No, se recomienda no reutilizar jobs para mantener la especificidad y mantenibilidad</li></ul><p class="muted">La reutilización depende de propósito y diseño. El enunciado plantea una prohibición general sin contexto verificable. <small>LRBA-PV46</small></p></details><details><summary>En un escenario ideal, ¿cuánto código debería estar cubierto por pruebas unitarias?</summary><ul><li>A. Solo el 10%.</li><li>B. El 100% (todo el código)</li><li>C. Únicamente la clase Main.</li></ul><p class="muted">La pregunta mezcla un ideal de cobertura con un posible umbral de despliegue. Falta una política aplicable y cobertura no implica calidad de las pruebas. <small>LRBA-PV52</small></p></details><details><summary>¿Cuál de estos conectores permite la recuperación de configuraciones de despliegue mediante la utilidad LRBAProperties?</summary><ul><li>A. JDBC.</li><li>B. Todos los conectores pueden usar esta utilidad para obtener parámetros de configuración</li><li>C. Ninguno, es una clase independiente de los conectores.</li></ul><p class="muted">LRBAProperties es una utilidad de configuración del job. Falta corroborar la afirmación universal sobre todos los conectores. <small>LRBA-PV60</small></p></details></div></section>
+</section>
+<section class="screen" id="screen-exam">
+<div class="exam-shell reveal">
+<header class="exam-head">
+<div>
+<span class="hero-pill soft" id="examModeBadge">Práctica</span>
+<strong id="examProgressText">Pregunta 1 de 58</strong>
+<small id="examSaveStatus" role="status" aria-live="polite"></small>
+</div>
+<div class="exam-tools">
+<button class="ghost-btn danger-soft" id="leaveExam">Salir</button>
+</div>
+</header>
+<div class="progress-line"><span id="examProgressBar"></span></div>
+<article class="question-card">
+<div class="question-topline">
+<span class="tag-badge" id="questionTopic"></span>
+<span class="muted-strong" id="questionDifficulty"></span>
+<span class="muted-strong" id="questionType"></span>
+</div>
+<h1 id="questionText"></h1>
+<p class="muted" id="javaCodeContext">Supón los imports necesarios y el contexto indicado. Los ejercicios de Spark usan como referencia la API Java 3.5.</p><div class="code-expand-controls" id="codeExpandControls" hidden><button class="ghost-btn" id="copyQuestionCode" type="button" aria-live="polite" aria-atomic="true">Copiar código</button><button class="ghost-btn" id="openCodeDialog" type="button" aria-haspopup="dialog" aria-controls="codeDialog">Ampliar código ↗</button></div><pre class="question-code hidden" id="questionCode" tabindex="0" role="button" aria-label="Ampliar código" aria-haspopup="dialog" aria-controls="codeDialog"><code></code></pre>
+<form class="answer-grid" id="answerForm"></form>
+<div aria-live="polite" class="timer-box exam-timer-inline hidden" id="examTimer">01:15</div>
+<div class="feedback-box hidden" id="feedbackBox">
+<strong id="feedbackTitle"></strong>
+<p id="feedbackText"></p>
+<small id="feedbackSource"></small>
+</div>
+<div class="question-actions">
+<button class="ghost-btn" id="flagQuestion" type="button">Marcar para revisar</button><button class="ghost-btn" id="finishExam" type="button">Entregar examen</button><button class="ghost-btn" id="prevQuestion" type="button">Anterior</button>
+<button class="primary-btn" id="mainQuestionAction" type="button">Comprobar</button>
+</div>
+</article>
+<section class="question-navigator-section">
+<div class="question-navigator-heading">
+<span class="home-badge">ÍNDICE DEL CUESTIONARIO</span>
+<p>Salta entre preguntas. Azul: respondida. Borde ámbar: marcada para revisar. En modo examen puedes modificar respuestas hasta entregar.</p>
+</div>
+<nav aria-label="Índice de preguntas" class="question-navigator" id="questionNavigator"></nav>
+</section>
+</div>
+</section>
+<section class="screen" id="screen-results">
+<div class="results-stage reveal">
+<section class="results-hero">
+<div class="score-disc">
+<strong id="resultScore">0%</strong>
+<span id="resultStatus">Pendiente</span>
+</div>
+<div class="result-copy">
+<span class="hero-pill soft">RESULTADO</span>
+<h1 id="resultTitle">Resumen del intento</h1>
+<p id="resultSummary"></p>
+<div class="hero-actions">
+<button class="primary-btn" id="retryQuiz">Reintentar</button>
+<button class="ghost-btn" data-route="mistakes">Ver errores</button>
+</div>
+</div>
+</section>
+<section class="results-grid">
+<article class="feature-panel">
+<div class="section-kicker">Desglose</div>
+<h3>Rendimiento por tema</h3>
+<div id="topicBreakdown"></div>
+</article>
+<article class="feature-panel">
+<div class="section-kicker">Siguiente paso</div>
+<h3 id="resultAdviceTitle">Sigue reforzando</h3>
+<p id="resultAdviceText"></p>
+</article>
+</section>
+<section class="review-panel">
+<div class="section-kicker">Revisión pregunta por pregunta</div>
+<div id="answerReview"></div>
+</section>
+</div>
+</section>
+<section class="screen" id="screen-mistakes">
+<section class="inner-hero inner-hero-errors">
+<div class="inner-hero-copy">
+<span class="home-badge">ERRORES · REPASO DIRIGIDO</span>
+<div class="inner-title-wrap">
+<span aria-hidden="true" class="inner-ribbon"></span>
+<h1>Fallar sirve.<br/><strong>Si vuelves al error.</strong></h1>
+</div>
+<p>Las preguntas que fallas quedan guardadas en este navegador para volver a practicarlas de forma dirigida.</p>
+<button class="home-btn home-btn-primary" id="practiceMistakes">Practicar errores</button>
+</div>
+<div aria-hidden="true" class="inner-type-art">
+<span class="inner-ghost-main">ERROR</span>
+<span class="inner-ghost-number">↻</span>
+<span class="inner-ghost-side">REPASO</span>
+<span class="inner-ghost-small">FALLA · ENTIENDE · REPITE</span>
+</div>
+</section>
+<section class="feature-panel adaptive-panel" data-adaptive-panel aria-label="Repaso según tus errores"></section>
+<div class="mistakes-layout reveal editorial-mistakes" id="mistakesList"></div>
+</section>
+<section class="screen" id="screen-progress">
+<section class="inner-hero inner-hero-progress">
+<div class="inner-hero-copy">
+<span class="home-badge">PROGRESO · HISTORIAL PERSONAL</span>
+<div class="inner-title-wrap">
+<span aria-hidden="true" class="inner-ribbon"></span>
+<h1>Mide el avance.<br/><strong>No la sensación.</strong></h1>
+</div>
+<p>Consulta tu historial, promedio, tarjetas dominadas y rendimiento por tema. Los datos se guardan en este navegador.</p>
+<button class="home-btn home-btn-secondary danger-soft" id="clearProgress">Borrar progreso</button>
+</div>
+<div aria-hidden="true" class="inner-type-art">
+<span class="inner-ghost-main">DATA</span>
+<span class="inner-ghost-number">58Q</span>
+<span class="inner-ghost-side">PROGRESO</span>
+<span class="inner-ghost-small">INTENTOS · TEMAS · ERRORES</span>
+</div>
+</section>
+<section class="feature-panel adaptive-panel" data-adaptive-panel aria-label="Repaso según tu progreso"></section>
+<section class="stats-wall reveal editorial-stats">
+<article><small>Intentos</small><strong id="progressAttempts">0</strong></article>
+<article><small>Promedio</small><strong id="progressAverage">0%</strong></article>
+<article><small>Mejor</small><strong id="progressBest">0%</strong></article>
+<article><small>Tarjetas dominadas</small><strong id="progressCards">0</strong></article>
+</section>
+<section class="results-grid reveal">
+<article class="feature-panel">
+<div class="section-kicker">Temas</div>
+<h3>Dominio por tema</h3>
+<div id="progressTopics"></div>
+</article>
+<article class="feature-panel">
+<div class="section-kicker">Historial</div>
+<h3>Últimos intentos</h3>
+<div id="historyList"></div>
+</article>
+</section>
+</section>
+<footer class="source-footer"><strong>LRBA · Study Lab</strong><p>Banco de práctica basado en Guia-LRBA.pdf y el material de formación compartido. Simulacro completo de 58 preguntas con meta de 47 aciertos. Formato y duración oficiales de LRBA por confirmar.</p></footer></main>
+<dialog class="code-dialog" id="codeDialog" aria-labelledby="codeDialogTitle">
+<div class="code-dialog-heading"><h2 id="codeDialogTitle">Código de la pregunta</h2><button class="code-dialog-close" id="copyDialogCode" type="button" aria-live="polite" aria-atomic="true">Copiar código</button><button class="code-dialog-close" id="closeCodeDialog" type="button" aria-label="Cerrar vista ampliada">Cerrar ✕</button></div>
+<pre class="code-dialog-content"><code id="dialogCode"></code></pre>
+</dialog>
+<div class="toast" id="toast"></div>
+<script src="data/topics.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/banco-trabajo.js?v=lrba-1"></script>
+<script src="data/exam-sets.js?v=lrba-1"></script>
+<script src="js/app.js?v=lrba-1"></script>
+</body>
+</html>
